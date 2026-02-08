@@ -1,11 +1,11 @@
 #!/usr/bin/env php
 <?php
-namespace Disembark;
+namespace WPSimply\Migrator;
 
 class Run {
 
     const VERSION = '2.7.0';
-    const USER_AGENT = 'Disembark/' . self::VERSION;
+    const USER_AGENT = 'WPSimplyMigrator/' . self::VERSION;
 
     private static $siteUrl;
     private static $token;
@@ -190,7 +190,7 @@ class Run {
         self::$siteUrl = $argv[2]; 
 
         // B. Load Config from disk
-        // This attempts to find the token for self::$siteUrl in .disembark
+        // This attempts to find the token for self::$siteUrl in .wp-simply-migrator
         self::load_config(self::$siteUrl);
 
         // C. Parse Flags
@@ -261,7 +261,7 @@ class Run {
         }
 
         if ($response->status_code != 200) {
-            echo "Error: Failed to connect to $siteUrl. Status code: {$response->status_code}. Please check your URL, token, and ensure the Disembark plugin is active.\n";
+            echo "Error: Failed to connect to $siteUrl. Status code: {$response->status_code}. Please check your URL, token, and ensure the WPSimply Migrator plugin is active.\n";
             exit(1);
         }
 
@@ -271,7 +271,7 @@ class Run {
             exit(1);
         }
 
-        $filePath = $homeDir . '/.disembark';
+        $filePath = $homeDir . '/.wp-simply-migrator';
         $data = [];
         // Check if the file already exists and read its contents
         if (file_exists($filePath)) {
@@ -330,7 +330,7 @@ class Run {
             exit(1);
         }
 
-        $filePath = $homeDir . '/.disembark';
+        $filePath = $homeDir . '/.wp-simply-migrator';
         
         if (!file_exists($filePath)) {
             echo "Error: No configuration file found at $filePath.\n";
@@ -940,7 +940,7 @@ class Run {
             echo "Performing subsequent sync to existing folder: $folder\n";
         }
 
-        $local_db_parts_path = $folder . '/.disembark-db-parts';
+        $local_db_parts_path = $folder . '/.wp-simply-migrator-db-parts';
         $db_export_file = $folder . '/database.sql';
         
         // Initialize Stats
@@ -1678,7 +1678,7 @@ class Run {
         if ($duplicate_count > 0) echo "Ignored " . number_format($duplicate_count) . " duplicate file entries.\n";
         
         if (self::$debug) {
-            $manifest_path = getcwd() . '/.disembark-ncdu-manifest.json';
+            $manifest_path = getcwd() . '/.wp-simply-migrator-ncdu-manifest.json';
             file_put_contents($manifest_path, json_encode($all_remote_files_debug, JSON_PRETTY_PRINT));
             echo "Debug: Saved raw manifest to $manifest_path\n";
         }
@@ -1690,13 +1690,13 @@ class Run {
         // Wrap in the ncdu shell format
         $ncdu_output_data = [
             1, 0, // ncdu JSON format version
-            ["progname" => "disembark-cli", "progver" => self::VERSION],
+            ["progname" => "wp-simply-migrator-cli", "progver" => self::VERSION],
             $ncdu_json_array // The actual tree
         ];
         $json_string = json_encode($ncdu_output_data);
 
         if (self::$debug) {
-            $input_path = getcwd() . '/.disembark-ncdu-input.json';
+            $input_path = getcwd() . '/.wp-simply-migrator-ncdu-input.json';
             file_put_contents($input_path, $json_string);
             echo "Debug: Saved final ncdu input to $input_path\n";
         }
@@ -1971,7 +1971,7 @@ class Run {
                     $client_side_filtering = true;
                     echo "Applying client-side exclusions to session manifest...\n";
                     
-                    $temp_manifest_dir = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . '/disembark-manifests-' . self::$backup_token;
+                    $temp_manifest_dir = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . '/wp-simply-migrator-manifests-' . self::$backup_token;
                     if (!is_dir($temp_manifest_dir) && !mkdir($temp_manifest_dir, 0755, true)) {
                         throw new \Exception("Could not create temp manifest dir for filtering.");
                     }
@@ -2219,7 +2219,7 @@ class Run {
             exit(1);
         }
 
-        $filePath = $homeDir . '/.disembark';
+        $filePath = $homeDir . '/.wp-simply-migrator';
         $data = [];
         if (file_exists($filePath)) {
             $jsonContents = file_get_contents($filePath);
@@ -2253,14 +2253,14 @@ class Run {
 
     private static function version() {
         $version = self::VERSION;
-        echo "Disembark CLI v{$version}\n";
+        echo "WPSimply Migrator CLI v{$version}\n";
     }
 
     private static function upgrade() {
         echo "Checking for updates...\n";
         $current_version = self::VERSION;
 
-        $latest_version_cmd = "curl -sL -o /dev/null -w '%{url_effective}' https://github.com/DisembarkHost/disembark-cli/releases/latest | sed 's#.*/v##'";
+        $latest_version_cmd = "curl -sL -o /dev/null -w '%{url_effective}' https://github.com/wpsimply/wp-simply-migrator-cli/releases/latest | sed 's#.*/v##'";
         $latest_version = trim(shell_exec($latest_version_cmd));
         if (empty($latest_version) || !preg_match('/^\d+\.\d+\.\d+/', $latest_version)) {
             echo "Error: Could not fetch the latest version information or invalid version format received ('{$latest_version}').\n";
@@ -2278,13 +2278,13 @@ class Run {
                 } else {
                     echo "Error: Could not determine the path of the running script. Upgrade failed.\n";
                     echo "Please download the latest version manually from:\n";
-                    echo "https://github.com/DisembarkHost/disembark-cli/releases/latest/download/disembark.phar\n";
+                    echo "https://github.com/wpsimply/wp-simply-migrator-cli/releases/latest/download/wp-simply-migrator.phar\n";
                     exit(1);
                 }
             }
 
-            $downloadUrl = 'https://github.com/DisembarkHost/disembark-cli/releases/latest/download/disembark.phar';
-            $tmpFile = tempnam(sys_get_temp_dir(), 'disembark-upgrade-');
+            $downloadUrl = 'https://github.com/wpsimply/wp-simply-migrator-cli/releases/latest/download/wp-simply-migrator.phar';
+            $tmpFile = tempnam(sys_get_temp_dir(), 'wp-simply-migrator-upgrade-');
             if ($tmpFile === false) {
                 echo "Error: Could not create a temporary file. Upgrade failed.\n";
                 exit(1);
@@ -2305,7 +2305,7 @@ class Run {
             if ($return_var !== 0) {
                 echo "Error: Failed to replace the current script at {$pharPath}.\n";
                 echo "You might need to run the command with sufficient permissions (e.g., using sudo):\n";
-                echo "sudo disembark upgrade\n";
+                echo "sudo wp-simply-migrator upgrade\n";
                 if (file_exists($tmpFile)) {
                     unlink($tmpFile);
                 }
@@ -2320,16 +2320,16 @@ class Run {
     }
 
     private static function showHelp() {
-        echo "Disembark CLI\n";
+        echo "WPSimply Migrator CLI\n";
         echo "\n";
         echo "Usage:\n";
-        echo "  disembark backup <site-url> [options]\n";
-        echo "  disembark sync <site-url> [<folder>] [options]\n";
-        echo "  disembark <command>\n";
+        echo "  wp-simply-migrator backup <site-url> [options]\n";
+        echo "  wp-simply-migrator sync <site-url> [<folder>] [options]\n";
+        echo "  wp-simply-migrator <command>\n";
         echo "\n";
         echo "Primary Commands:\n";
         echo "\n";
-        echo "  disembark backup <site-url> [options]\n";
+        echo "  wp-simply-migrator backup <site-url> [options]\n";
         echo "    Initiate a backup for a connected site.\n";
         echo "\n";
         echo "    Options for backup:\n";
@@ -2344,7 +2344,7 @@ class Run {
         echo "      --large-file-threshold=<size>      Set size threshold for individual file downloads (e.g., 100MB). Default: 200MB.\n";
         echo "      --session-id=<id>                  Reuse a specific backup session ID (backup token) generated by the plugin UI.\n";
         echo "\n";
-        echo "  disembark sync <site-url> [<folder>] [options]\n";
+        echo "  wp-simply-migrator sync <site-url> [<folder>] [options]\n";
         echo "    Create or update a local mirror of the site.\n";
         echo "\n";
         echo "    Options for sync:\n";
@@ -2358,27 +2358,27 @@ class Run {
         echo "      --large-file-threshold=<size>      Set size threshold for individual file downloads (e.g., 100MB). Default: 200MB.\n";
         echo "      --session-id=<id>                  Reuse a backup session ID from the UI.\n";
         echo "\n";
-        echo "  disembark ncdu <site-url> [options]\n";
+        echo "  wp-simply-migrator ncdu <site-url> [options]\n";
         echo "    Browse the remote site's file system interactively using ncdu.\n";
         echo "\n";
         echo "    Options for ncdu:\n";
         echo "      --session-id=<id>                  Reuse a backup session ID from the UI to load its manifest.\n";
         echo "      --debug                            Save raw manifest and ncdu input files locally for debugging.\n";
         echo "\n";
-        echo "  disembark info <site-url>\n";
+        echo "  wp-simply-migrator info <site-url>\n";
         echo "    Display connection status, token, and storage usage for a site.\n";
         echo "\n";
         echo "Other Commands:\n";
-        echo "  disembark connect <site-url> <token>   Connect to a site and save its token.\n";
-        echo "  disembark remove <site-url>            Remove a connected site and its credentials.\n";
-        echo "  disembark list                         List all sites currently connected.\n";
-        echo "  disembark upgrade                      Upgrade the Disembark CLI tool to the latest version.\n";
-        echo "  disembark version                      Show the current version of the Disembark CLI tool.\n";
+        echo "  wp-simply-migrator connect <site-url> <token>   Connect to a site and save its token.\n";
+        echo "  wp-simply-migrator remove <site-url>            Remove a connected site and its credentials.\n";
+        echo "  wp-simply-migrator list                         List all sites currently connected.\n";
+        echo "  wp-simply-migrator upgrade                      Upgrade the WPSimply Migrator CLI tool to the latest version.\n";
+        echo "  wp-simply-migrator version                      Show the current version of the WPSimply Migrator CLI tool.\n";
         echo "\n";
         echo "Example:\n";
-        echo "  disembark backup https://example.com --preview -x wp-content/uploads/large-dir --exclude-tables=wp_options,wp_logs\n";
-        echo "  disembark backup https://example.com --session-id=a1b2c3d4e5f6\n";
-        echo "  disembark sync https://example.com --session-id=a1b2c3d4e5f6 --skip-db\n";
+        echo "  wp-simply-migrator backup https://example.com --preview -x wp-content/uploads/large-dir --exclude-tables=wp_options,wp_logs\n";
+        echo "  wp-simply-migrator backup https://example.com --session-id=a1b2c3d4e5f6\n";
+        echo "  wp-simply-migrator sync https://example.com --session-id=a1b2c3d4e5f6 --skip-db\n";
     }
 
     private static function load_config($url) {
@@ -2395,7 +2395,7 @@ class Run {
             exit(1);
         }
 
-        $filePath = $homeDir . '/.disembark';
+        $filePath = $homeDir . '/.wp-simply-migrator';
         if (!file_exists($filePath)) {
             echo "Error: No configuration file found at $filePath.\n";
             exit(1);
@@ -3095,8 +3095,8 @@ class Run {
             // Skip sync-specific files
             if ($relative_path === 'database.sql' ||
                 $relative_path === 'db_export.sql' ||
-                strpos($relative_path, '.disembark-db-parts') === 0 ||
-                strpos($relative_path, '.disembark-manifests') === 0) {
+                strpos($relative_path, '.wp-simply-migrator-db-parts') === 0 ||
+                strpos($relative_path, '.wp-simply-migrator-manifests') === 0) {
                 continue;
             }
 
@@ -3233,5 +3233,5 @@ class Run {
 if (php_sapi_name() == 'cli') {
     // Ensure vendor autoload is required relative to this script's directory
     require_once __DIR__ . '/vendor/autoload.php';
-    \Disembark\Run::main($argv, $argc);
+\WPSimply\Migrator\Run::main($argv, $argc);
 }

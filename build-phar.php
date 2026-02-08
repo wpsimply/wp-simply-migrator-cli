@@ -1,10 +1,10 @@
 <?php
-$phar = new Phar('disembark.phar');
+$phar = new Phar('wp-simply-migrator.phar');
 $phar->startBuffering();
 
-// 1. Add the main disembark script
+// 1. Add the main wp-simply-migrator script
 // We add it by its file name, and also give it the same name inside the phar
-$phar->addFile('disembark', 'disembark');
+$phar->addFile('wp-simply-migrator', 'wp-simply-migrator');
 
 // 2. Add the entire vendor directory recursively
 $vendorDir = __DIR__ . '/vendor';
@@ -30,8 +30,8 @@ foreach ($iterator as $file) {
 
 // 3. Create the stub
 $stub = "#!/usr/bin/env php \n";
-$stub .= $phar->createDefaultStub('disembark'); // This still points to 'disembark' at the phar's root
+$stub .= $phar->createDefaultStub('wp-simply-migrator'); // This still points to 'wp-simply-migrator' at the phar's root
 $phar->setStub($stub);
 
 $phar->stopBuffering();
-echo "disembark.phar built successfully.\n";
+echo "wp-simply-migrator.phar built successfully.\n";

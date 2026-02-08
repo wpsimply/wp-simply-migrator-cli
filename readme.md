@@ -1,50 +1,50 @@
-# Disembark CLI
+# WPSimply Migrator CLI
 
-Generate and download Disembark backups from the command line.
+Generate and download WPSimply Migrator backups from the command line.
 
 ## Installing
 
-Download latest version of `disembark.phar` using `wget` or from [Disembark CLI](https://github.com/DisembarkHost/disembark-cli/releases) release.
+Download latest version of `wp-simply-migrator.phar` using `wget` or from [WPSimply Migrator CLI](https://github.com/wpsimply/wp-simply-migrator-cli/releases) release.
 
 ```
-wget https://github.com/DisembarkHost/disembark-cli/releases/latest/download/disembark.phar
+wget https://github.com/wpsimply/wp-simply-migrator-cli/releases/latest/download/wp-simply-migrator.phar
 ```
 
-Then copy to user local bin for global availability of `disembark`.
+Then copy to user local bin for global availability of `wp-simply-migrator`.
 
 ```
-chmod +x disembark.phar
-sudo mv disembark.phar /usr/local/bin/disembark
+chmod +x wp-simply-migrator.phar
+sudo mv wp-simply-migrator.phar /usr/local/bin/wp-simply-migrator
 ```
 
 ## Usage
 
 ```
-disembark backup <site-url>
+wp-simply-migrator backup <site-url>
 ```
 
 ```
-disembark connect <site-url> <token>
+wp-simply-migrator connect <site-url> <token>
 ```
 
 ```
-disembark version
+wp-simply-migrator version
 ```
 
-## Installing Disembark via WP-CLI
+## Installing WPSimply Migrator via WP-CLI
 
 On the source WordPress website run the following commands:
 
 ```
-wp plugin install https://github.com/DisembarkHost/disembark/releases/latest/download/disembark.zip --activate
+wp plugin install https://github.com/wpsimply/wp-simply-migrator/releases/latest/download/wp-simply-migrator.zip --activate
 ```
 
 ```
-wp disembark cli-info
+wp wp-simply-migrator cli-info
 ```
 
-This will return the connection command which will link the the website to Disembark CLI.
+This will return the connection command which will link the the website to WPSimply Migrator CLI.
 
 ```
-disembark connect https://my-site.localhost exYNhNLr5dKymZqJZXomW0ie1tkyEyOjKgTSchhmih
+wp-simply-migrator connect https://my-site.localhost exYNhNLr5dKymZqJZXomW0ie1tkyEyOjKgTSchhmih
 ```
