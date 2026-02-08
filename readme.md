@@ -43,7 +43,7 @@ wp plugin install https://github.com/wpsimply/wp-simply-migrator/releases/latest
 wp wp-simply-migrator cli-info
 ```
 
-This will return the connection command which will link the the website to WPSimply Migrator CLI.
+This will return the connection command which will link the website to WPSimply Migrator CLI.
 
 ```
 wp-simply-migrator connect https://my-site.localhost exYNhNLr5dKymZqJZXomW0ie1tkyEyOjKgTSchhmih

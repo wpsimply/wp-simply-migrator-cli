@@ -5,7 +5,8 @@ namespace WPSimply\Migrator;
 class Run {
 
     const VERSION = '2.7.0';
-    const USER_AGENT = 'WPSimplyMigrator/' . self::VERSION;
+    const USER_AGENT = 'WPSimply-Migrator/' . self::VERSION;
+    const RELEASES_URL = 'https://github.com/wpsimply/wp-simply-migrator-cli/releases/latest';
 
     private static $siteUrl;
     private static $token;
@@ -1690,7 +1691,7 @@ class Run {
         // Wrap in the ncdu shell format
         $ncdu_output_data = [
             1, 0, // ncdu JSON format version
-            ["progname" => "wp-simply-migrator-cli", "progver" => self::VERSION],
+            ["progname" => "wp-simply-migrator", "progver" => self::VERSION],
             $ncdu_json_array // The actual tree
         ];
         $json_string = json_encode($ncdu_output_data);
@@ -2260,7 +2261,7 @@ class Run {
         echo "Checking for updates...\n";
         $current_version = self::VERSION;
 
-        $latest_version_cmd = "curl -sL -o /dev/null -w '%{url_effective}' https://github.com/wpsimply/wp-simply-migrator-cli/releases/latest | sed 's#.*/v##'";
+        $latest_version_cmd = "curl -sL -o /dev/null -w '%{url_effective}' " . self::RELEASES_URL . " | sed 's#.*/v##'";
         $latest_version = trim(shell_exec($latest_version_cmd));
         if (empty($latest_version) || !preg_match('/^\d+\.\d+\.\d+/', $latest_version)) {
             echo "Error: Could not fetch the latest version information or invalid version format received ('{$latest_version}').\n";
@@ -2278,12 +2279,12 @@ class Run {
                 } else {
                     echo "Error: Could not determine the path of the running script. Upgrade failed.\n";
                     echo "Please download the latest version manually from:\n";
-                    echo "https://github.com/wpsimply/wp-simply-migrator-cli/releases/latest/download/wp-simply-migrator.phar\n";
+                    echo self::RELEASES_URL . "/download/wp-simply-migrator.phar\n";
                     exit(1);
                 }
             }
 
-            $downloadUrl = 'https://github.com/wpsimply/wp-simply-migrator-cli/releases/latest/download/wp-simply-migrator.phar';
+            $downloadUrl = self::RELEASES_URL . '/download/wp-simply-migrator.phar';
             $tmpFile = tempnam(sys_get_temp_dir(), 'wp-simply-migrator-upgrade-');
             if ($tmpFile === false) {
                 echo "Error: Could not create a temporary file. Upgrade failed.\n";

@@ -30,7 +30,7 @@ foreach ($iterator as $file) {
 
 // 3. Create the stub
 $stub = "#!/usr/bin/env php \n";
-$stub .= $phar->createDefaultStub('wp-simply-migrator'); // This still points to 'wp-simply-migrator' at the phar's root
+$stub .= $phar->createDefaultStub('wp-simply-migrator'); // Points to 'wp-simply-migrator' at the phar's root
 $phar->setStub($stub);
 
 $phar->stopBuffering();
